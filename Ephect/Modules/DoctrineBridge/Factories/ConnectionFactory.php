@@ -11,16 +11,10 @@ use function Ephect\Modules\DataAccess\Hooks\useConfig;
 
 class ConnectionFactory
 {
-    private Configuration $config;
-
-    public function __construct(private readonly string $name)
+    public static function create(string $name): DBALConnection
     {
-        $this->config = MetadataConfig::create();
-    }
-
-    public function create(): DBALConnection
-    {
-        $connectionConfig = useConfig($this->name);
-        return Connection::create($connectionConfig, $this->config);
+        $connectionConfig = useConfig($name);
+        $config = MetadataConfig::create();
+        return Connection::create($connectionConfig, $config);
     }
 }
