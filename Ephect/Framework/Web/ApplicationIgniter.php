@@ -1,4 +1,4 @@
-file:///data/user/0/com.foxdebug.acode/files/public/Sites/Acode/framework/Ephect/Framework/Web/ApplicationIgniter.php<?php
+<?php
 
 namespace Ephect\Framework\Web;
 
@@ -6,8 +6,13 @@ use Ephect\Framework\Middlewares\ApplicationStateMiddlewareInterface;
 
 use function Ephect\Hooks\useState;
 
-class ApplicationIgniter(private string $motherUID)
+class ApplicationIgniter
 {
+
+    public function __construct(private string $motherUID)
+    {
+    }
+
     public function ignite(): void
     {
         [$middlewares] = useState(get: 'middlewares');
