@@ -14,10 +14,10 @@ class Lib extends AbstractCommandLib
     public function createCommandBase(): void
     {
         try {
-            Console::writeLine("Creating a new command.", ConsoleColors::LIGHT_BLUE);
-            Console::writeLine("Please, answer the following questions.", ConsoleColors::BLUE);
-            Console::writeLine("Leaving the answer blank aborts the process on mandatory questions.", ConsoleColors::BROWN);
-            Console::writeLine("Mandatory questions are marked with *.", ConsoleColors::BROWN);
+            Console::writeLine("%s", "Creating a new command.", ConsoleColors::LIGHT_BLUE);
+            Console::writeLine("%s", "Please, answer the following questions.", ConsoleColors::BLUE);
+            Console::writeLine("%s", "Leaving the answer blank aborts the process on mandatory questions.", ConsoleColors::BROWN);
+            Console::writeLine("%s", "Mandatory questions are marked with *.", ConsoleColors::BROWN);
 
             $builder = new Builder();
             [$verb, $subject, $description, $methodName, $arguments] = $this->readLine();
