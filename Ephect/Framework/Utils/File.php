@@ -13,7 +13,7 @@ class File
         if(!is_dir($path)) {
             return false;
         }
-        
+
         $result = [];
 
         $l = strlen($path);
@@ -159,6 +159,63 @@ class File
             return null;
         }
         return (false === $contents = file($filename)) ? null : $contents;
+    }
+
+    /**
+     * Recursively remove a directory and its contents.
+     *
+     * @param string $dir The directory to remove
+     * @return bool
+     */
+    public static function removeDirectory($dir)
+    {
+        if (!is_dir($dir)) {
+            return false;
+        }
+
+        $files = array_diff(scandir($dir), array('.', '..'));
+        foreach ($files as $file) {
+            $path = $dir . '/' . $file;
+            is_dir($path) ? self::removeDirectory($path) : unlink($path);
+        }
+
+        return rmdir($dir);
+    }
+
+    /**
+     * Recursively copy a directory and its contents.
+     *
+     * @param string $src The source directory
+     * @param string $dst The destination directory
+     * @return bool
+     */
+    public static function copyDirectory($src, $dst, ?callable $callback = null)
+    {
+        $dir = opendir($src);
+        $isNewDir = false;
+        if (!is_dir($dst)) {
+            mkdir($dst, 0755, true);
+            $isNewDir = true;
+        }
+
+        while (($file = readdir($dir)) !== false) {
+            if ($file !== '.' && $file !== '..') {
+                $srcFile = realpath($src . DIRECTORY_SEPARATOR . $file);
+                $dstFile = realpath($dst . DIRECTORY_SEPARATOR . $file);
+                if (is_dir($srcFile)) {
+                    self::copyDirectory($srcFile, $dstFile, $callback);
+                } else {
+                    copy($srcFile, $dstFile);
+
+                    if ($callback) {
+                        $callback($dst, $file, $isNewDir);
+                    }
+                }
+            }
+        }
+
+        closedir($dir);
+        return true;
     }
 
     /**
