@@ -1,0 +1,21 @@
+<?php
+
+namespace Ephect\Modules\Forms\Forms;
+
+use Ephect\Modules\Forms\Services\StyleService;
+
+function Style(object $children): string
+{
+    $service = new StyleService($children);
+
+    return (<<< HTML
+        @if %service->canRender() do
+            {{ children }}
+        @done
+        @if !%service->isPending() do
+            @op %html = { children }
+            @op %service->storeStyle(%html)
+            @op %service->markAsPending()
+        @done
+    HTML);
+}
