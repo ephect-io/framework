@@ -5,7 +5,7 @@ namespace Ephect\Modules\Forms\Forms;
 use Ephect\Modules\Forms\Services\HtmlSaverService;
 use function Ephect\Hooks\useEffect;
 
-function HtmlSaver($children): string
+function HtmlSaver(object $children): string
 {
     $service = new HtmlSaverService($children);
 
