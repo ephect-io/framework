@@ -1,0 +1,72 @@
+<?php
+
+namespace Ephect\Modules\Documentation\Forms;
+
+use Ephect\Modules\Documentation\Enums\AdmonitionEnum;
+
+use function Ephect\Modules\Forms\Forms\Style;
+
+function Admonition(object $props): string
+{
+    $type = AdmonitionEnum::from($props->type);
+    $content = $props->content;
+
+    $icon = match($type) {
+        AdmonitionEnum::NOTE => '📝',
+        AdmonitionEnum::INFO => 'ℹ️',
+        AdmonitionEnum::WARNING => '⚠️',
+        AdmonitionEnum::IMPORTANT => '❗',
+        AdmonitionEnum::TIP => '💡',
+        AdmonitionEnum::ERROR => '❌',
+        default => '',
+    };
+    $className = strtolower($type->name);
+    $wording = $type->name;
+
+    return (<<<HTML
+    <div class="admonition {{ className }}">
+        <div class="admonition-icon"><strong>{{ icon }} {{ wording }} :</strong></div>
+        <div class="admonition-content">{{ content }}</div>
+    </div>
+    <Style>
+        .admonition {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .admonition-icon {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        .admonition-content {
+            flex: 1;
+        }
+        .admonition.note {
+            background-color: #e0f7fa;
+            color: #006064;
+        }
+        .admonition.info {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+        .admonition.warning {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        .admonition.important {
+            background-color: #ffebee;
+            color: #b71c1c;
+        }
+        .admonition.tip {
+            background-color: #f1f8e9;
+            color: #33691e;
+        }
+        .admonition.error {
+            background-color: #ffebee;
+            color: #b71c1c;
+        }
+    </Style>
+    HTML);
+}
