@@ -15,8 +15,16 @@ interface ChildrenInterface extends TreeInterface, ElementInterface
 
     public function props(): array|object;
 
+    public function buffer(): callable;
+
+    public function getBuffer(): string;
+
     public function getAllProps(): array|object;
 
+    public function mustRender(): bool;
+
+    public function mustRefresh(): bool;
+    
     public function render(): void;
 
     public function getName(): string;

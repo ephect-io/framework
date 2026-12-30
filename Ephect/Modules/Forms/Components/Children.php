@@ -14,7 +14,7 @@ class Children extends Entity implements ChildrenInterface
     protected ?object $props = null;
     protected array|object|null $parentProps = null;
     protected array|object|null $allProps = null;
-    protected $buffer = null;
+    protected ?object $buffer = null;
 
     protected ?string $name = null;
 
@@ -58,6 +58,16 @@ class Children extends Entity implements ChildrenInterface
     {
         $fn = $this->buffer;
         call_user_func($fn);
+    }
+
+    public function mustRender(): bool
+    {
+        return $this->getAttribute('render') ?? true;
+    }
+
+    public function mustRefresh(): bool
+    {
+        return $this->getAttribute('refresh') ?? false;
     }
 
     public function getAttributes(): string
